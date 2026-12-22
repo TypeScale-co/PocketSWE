@@ -450,6 +450,41 @@ Documentation should remain synchronized with significant architectural and beha
 
 ---
 
+# Upstream First
+
+Fix the cause, not the symptom. Patchwork is a defect, even when it produces the correct
+output.
+
+Before adding a branch, special case, flag, or guard:
+
+1. Trace the problem to the principle, assumption, or invariant that allows it.
+2. Determine whether that upstream definition is wrong, missing, or too weak.
+3. If it is, correct it there and let the correction cascade down.
+4. Add lower-level logic only when the upstream definition is sound and the case is
+   genuinely distinct.
+
+Prefer a system whose few clear principles settle the lower levels over one that is loosely
+defined upstream and branches case by case below.
+
+Signs that the cause is upstream:
+
+- The same condition is checked in several places.
+- Each new case needs another branch.
+- A guard protects against a state Domain should make impossible.
+
+---
+
+# Scale
+
+A design that fails at its intended scale is incorrect, not merely slow.
+
+Design against the intended scale stated in the North Star. For each path that grows with
+data, traffic, or concurrency, identify what grows and what bounds it.
+
+Do not build for scale beyond what the North Star states.
+
+---
+
 # Feature Construction Procedure
 
 For every requested feature, work from the inside outward.
@@ -540,6 +575,7 @@ The following are prohibited:
 - Wrapper layers that only forward calls
 - Utilities used to hide unclear ownership
 - God services with unrelated responsibilities
+- Patches that treat a symptom and leave its cause in place
 
 Code that changes for the same business reason SHOULD remain close together.
 
@@ -554,6 +590,8 @@ The simplest design that respects the boundaries is preferred.
 Before implementation, produce:
 
 ```text
+Upstream principles or invariants to adjust:
+Intended scale and what bounds growth:
 Domain:
 Services:
 Ports:
@@ -574,6 +612,8 @@ The plan must identify existing components to reuse before introducing new ones.
 Before completing the change, verify:
 
 - Domain invariants remain protected.
+- Problems were corrected at their cause, not patched where they surfaced.
+- The design holds at the intended scale.
 - Dependencies point inward.
 - Services depend only on application-owned abstractions.
 - Repository interfaces are narrow and application-oriented.
