@@ -6,6 +6,9 @@ patterns, and structure for web clients that consume backend APIs.
 A web client is a `Clients` entry in the Architecture Canon. [architecture.md](architecture.md) governs the
 client's relationship to the backend; this contract governs the client's internals.
 
+[user-experience.md](user-experience.md) governs the experience the client delivers. Design it before planning
+the client.
+
 For verification requirements, see [verification.md](verification.md). The UI is part of the system — not a
 separate application.
 

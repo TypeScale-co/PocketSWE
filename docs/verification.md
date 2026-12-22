@@ -31,6 +31,7 @@ Before verification begins, review:
 - Step requirements
 - Acceptance criteria
 - Architecture Canon ([architecture.md](architecture.md))
+- UX Canon ([user-experience.md](user-experience.md)), when the feature changes a surface a person uses
 - Existing tests and system interfaces
 
 Extract the behavior that must be demonstrated.
@@ -71,7 +72,8 @@ Every North Star acceptance criterion and critical invariant MUST map to at leas
 Critical invariants SHOULD be exercised through both valid and invalid paths.
 
 Every North Star persona MUST have its primary flow exercised from start to finish, as that
-persona would perform it. Cover the highest-priority personas first and in the most depth.
+persona would perform it. When the persona is a person, the flow must also match its
+experience design. Cover the highest-priority personas first and in the most depth.
 
 When behavior depends on scale, include a scenario at the North Star's intended scale.
 

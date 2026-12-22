@@ -4,9 +4,9 @@
 
 Determine whether an implementation correctly and completely realizes its requirements while preserving the system's contracts.
 
-Code review is implementation analysis.
+Code review is implementation analysis. The UX Reviewer is the exception: it judges the running application.
 
-It is not end-to-end verification.
+Code review is not end-to-end verification.
 
 ---
 
@@ -20,7 +20,7 @@ Instead, the Review Coordinator coordinates independent investigations performed
 
 Every required investigation MUST be assigned to exactly one independent Reviewer.
 
-The workflow invoking the review names the required Reviewers. When it names none, all four are required.
+The workflow invoking the review names the required Reviewers. When it names none, Correctness, Architecture, Test, and Security are required, and UX is required when the change affects a surface a person uses.
 
 Every Reviewer:
 
@@ -55,6 +55,7 @@ The Review Coordinator provides:
 -   requirements
 -   Architecture Canon ([architecture.md](architecture.md))
 -   Security Canon ([security.md](security.md)), for the Security Reviewer
+-   UX Canon ([user-experience.md](user-experience.md)), for the UX Reviewer
 
 Reviewers are responsible for gathering any additional repository context required to complete their investigation.
 
@@ -263,6 +264,29 @@ Do not report hypothetical vulnerabilities.
 
 ---
 
+# UX Reviewer
+
+**Ask:**
+
+> **Where would a persona fail, stall, or be misled in this flow?**
+
+Judge the experience against the UX Canon, [user-experience.md](user-experience.md), for the personas and flows in the North Star. The canon defines the experience being judged and the walkthrough that judges it; this document defines the review process and report shape.
+
+Perform the canon's walkthrough on the running application, from an isolated clone, before reading the diff. Until the walkthrough is complete, read only what is needed to run the application. Judge what is on screen, not the source code. Save captures outside the clone so they outlive it.
+
+Every finding MUST identify:
+
+-   the persona, flow, and step
+-   the screenshot or terminal capture that shows the problem
+-   what stopped, slowed, or misled the persona
+-   the canon principle it violates
+
+Do not report personal taste.
+
+If the application cannot be run, report the walkthrough as not performed under Unresolved Questions.
+
+---
+
 # Reviewer Output
 
 Every Reviewer returns:
@@ -322,6 +346,7 @@ A demonstrated defect preventing progression, including:
 -   concrete vulnerability
 -   materially harmful architectural violation
 -   insufficient tests for critical changed behavior
+-   a persona unable to complete a primary flow, or misled into a harmful action
 
 ---
 

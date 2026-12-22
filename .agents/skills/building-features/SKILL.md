@@ -21,6 +21,9 @@ the single source of truth for:
 
 Apply its MUST / SHOULD / MAY requirements exactly as written.
 
+When the feature changes a surface a person uses, design it first with the
+[designing-ux](../designing-ux/SKILL.md) skill.
+
 When the feature includes a browser client, also use the
 [building-ui](../building-ui/SKILL.md) skill.
 [docs/architecture.md](../../../docs/architecture.md) governs the boundary between the

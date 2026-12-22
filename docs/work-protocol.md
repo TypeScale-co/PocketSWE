@@ -25,6 +25,7 @@ Epic Orchestrator
     │       Architecture
     │       Test
     │       Security
+    │       (+ UX when the change affects a surface a person uses)
     │
     └── Feature Verification
 ```
@@ -46,7 +47,7 @@ Each review runs through the `reviewing-code` skill, which defines how a review 
 
 Added Reviewers never replace Correctness or Test.
 
-**Integration Review** — Correctness, Architecture, Test, and Security, on the combined diff. Reviewers examine the seams between steps and every North Star acceptance criterion. Passing Step Reviews are not evidence that the integrated feature is correct.
+**Integration Review** — Correctness, Architecture, Test, and Security, on the combined diff. Add UX when the change affects a surface a person uses; it runs only here, because complete flows rarely exist earlier. Reviewers examine the seams between steps and every North Star acceptance criterion. Passing Step Reviews are not evidence that the integrated feature is correct.
 
 ---
 
@@ -83,6 +84,7 @@ Identify:
 - Ports
 - Adapters
 - Controllers
+- User experience
 - Client UI
 - Tests
 
@@ -92,6 +94,10 @@ Settle the principles and invariants the feature rests on before planning the lo
 them. When the existing ones do not fit, plan their adjustment as part of the feature.
 
 Check the plan against the North Star's intended scale and its highest-priority personas.
+
+When the feature changes a surface a person uses, design its experience against
+[user-experience.md](user-experience.md) (via `designing-ux` skill) before planning the
+interface that implements it.
 
 When the feature includes a browser client, plan its routes, components, and services
 against [ui-architecture.md](ui-architecture.md).
@@ -144,7 +150,8 @@ Each Step Agent:
 1. Reviews the North Star
 2. Reviews the Architecture Canon ([architecture.md](architecture.md)), and the Security
    Canon ([security.md](security.md)) when the step changes trust boundaries,
-   authentication, authorization, secrets, or isolation
+   authentication, authorization, secrets, or isolation, and the UX Canon
+   ([user-experience.md](user-experience.md)) when the step changes a surface a person uses
 3. Reviews the Epic context
 4. Reviews the Step requirements
 5. Plans against the current codebase, confirming any defect the requirements assert still exists
