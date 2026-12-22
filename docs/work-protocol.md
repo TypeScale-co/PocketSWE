@@ -57,12 +57,16 @@ Gather information until the feature intent is unambiguous.
 Produce a North Star describing:
 
 - Goal
+- Personas, and the flows each depends on, in priority order
 - Expected behavior
 - Domain concepts
 - Invariants
 - Constraints
+- Intended scale: expected data volume, traffic, and concurrency
 - Non-goals
-- Acceptance criteria
+- Acceptance criteria, each tied to the persona or invariant it serves
+
+A persona is whoever depends on the behavior: an end user, an operator, or a calling system.
 
 Do not begin implementation until the North Star is complete.
 
@@ -83,6 +87,11 @@ Identify:
 - Tests
 
 Determine where each responsibility belongs according to the Architecture Canon ([architecture.md](architecture.md)).
+
+Settle the principles and invariants the feature rests on before planning the logic beneath
+them. When the existing ones do not fit, plan their adjustment as part of the feature.
+
+Check the plan against the North Star's intended scale and its highest-priority personas.
 
 When the feature includes a browser client, plan its routes, components, and services
 against [ui-architecture.md](ui-architecture.md).
@@ -142,10 +151,12 @@ Each Step Agent:
 6. Implements only its assigned step
 7. Adds appropriate tests
 8. Orchestrates the Step Review (via `reviewing-code` skill)
-9. Resolves all blocking findings, each with a test that fails without the fix
-10. Submits completed step to the Epic Orchestrator
+9. Resolves all blocking findings, each with a test that fails without the fix,
+   and records the resolution against the finding's ID
+10. Fixes or declines every warning, as [code-review.md](code-review.md) requires
+11. Submits completed step, with its declined warnings, to the Epic Orchestrator
 
-Step Agents MUST NOT submit steps with unresolved blocking findings.
+Step Agents MUST NOT submit steps with unresolved blocking findings or unanswered warnings.
 
 Step Agents MUST NOT modify code outside their assigned step.
 
@@ -153,6 +164,10 @@ Step Agents MUST NOT treat work delegated to another step as complete.
 
 Report work left undone, and defects seen outside the assigned step, to the Epic
 Orchestrator.
+
+When the cause of a problem lies outside the assigned step, report it rather than patching
+the symptom inside the step. The Epic Orchestrator assigns the upstream correction and
+revises any steps that depend on it.
 
 ### Parallel Execution
 
@@ -174,12 +189,14 @@ After integration, the Epic Orchestrator:
 1. Assigns the work each step reported as undone to a named step, or records it as a
    known limitation
 2. Orchestrates the Integration Review (via `reviewing-code` skill)
-3. Resolves all blocking findings, each with a test that fails without the fix
-4. Verifies no conflicts between steps
-5. Verifies no architectural violations introduced by integration
-6. Verifies combined behavior matches the North Star
+3. Resolves all blocking findings, each with a test that fails without the fix,
+   and records the resolution against the finding's ID
+4. Fixes or declines every warning, as [code-review.md](code-review.md) requires
+5. Verifies no conflicts between steps
+6. Verifies no architectural violations introduced by integration
+7. Verifies combined behavior matches the North Star
 
-Do not proceed to Close with unresolved blocking findings.
+Do not proceed to Close with unresolved blocking findings or unanswered warnings.
 
 ---
 

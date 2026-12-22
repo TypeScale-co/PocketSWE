@@ -66,10 +66,18 @@ The following are prohibited:
 - Wrapper layers that only forward calls
 - Utilities used to hide unclear ownership
 - God services with unrelated responsibilities
+- Patches that treat a symptom and leave its cause in place
 
 Code that changes for the same business reason SHOULD remain close together. Do not
 fragment one cohesive feature across unnecessary classes, files, or abstractions. The
 simplest design that respects the boundaries is preferred.
+
+## Upstream first
+
+Fix the cause, not the symptom. Before adding a branch, trace the problem to the
+principle, assumption, or invariant that allows it, and correct that when it is wrong or
+missing. Prefer a system whose few clear principles settle the lower levels over one that
+leaves them to branch case by case.
 
 ## Governing principle
 

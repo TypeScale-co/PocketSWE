@@ -43,6 +43,7 @@ Do not infer success from implementation structure alone.
 
 Identify:
 
+- Personas and the flows they depend on
 - Feature entry points
 - External systems
 - Required inputs
@@ -56,6 +57,7 @@ Produce a verification matrix:
 
 ```text
 Scenario:
+Persona:
 Input:
 External conditions:
 Expected output:
@@ -67,6 +69,11 @@ Failure behavior:
 Every North Star acceptance criterion and critical invariant MUST map to at least one executable scenario.
 
 Critical invariants SHOULD be exercised through both valid and invalid paths.
+
+Every North Star persona MUST have its primary flow exercised from start to finish, as that
+persona would perform it. Cover the highest-priority personas first and in the most depth.
+
+When behavior depends on scale, include a scenario at the North Star's intended scale.
 
 ---
 
@@ -295,8 +302,8 @@ Do not silently redefine expected behavior to match the implementation.
 
 For every failure:
 
-1. Identify the root cause.
-2. Correct the implementation, test environment, data, or driver.
+1. Identify the root cause, tracing it upstream as [architecture.md](architecture.md) requires.
+2. Correct it where it originates: the implementation, test environment, data, or driver.
 3. Rerun the failed scenario.
 4. Rerun affected neighboring scenarios.
 5. Rerun the full verification suite when changes may have broader impact.
@@ -317,6 +324,7 @@ End-to-end verification MUST cover:
 - External dependency failures
 - State transitions
 - Declared invariants
+- Behavior at the intended scale, where scale affects correctness
 - Observable side effects
 - Relevant authorization boundaries
 - Idempotency or retry behavior when required
@@ -335,6 +343,7 @@ Before building the verification system, produce:
 
 ```text
 North Star behaviors:
+Personas and flows:
 Entry point:
 External dependencies:
 Mocks:
@@ -363,6 +372,7 @@ Driver:
 
 Scenarios:
 - Scenario:
+  Persona:
   Result:
   Evidence:
 
