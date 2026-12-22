@@ -481,8 +481,6 @@ A design that fails at its intended scale is incorrect, not merely slow.
 Design against the intended scale stated in the North Star. For each path that grows with
 data, traffic, or concurrency, identify what grows and what bounds it.
 
-Do not build for scale beyond what the North Star states.
-
 ---
 
 # Feature Construction Procedure

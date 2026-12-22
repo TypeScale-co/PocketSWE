@@ -128,7 +128,7 @@ Inspect for issues including, but not limited to:
 -   compatibility breaks
 -   failure at the intended scale: unbounded reads or memory, per-item queries, contention, exhausted limits
 
-Judge scale against the North Star's intended scale. Code that breaks there is incorrect. Code that would break only beyond it is not a defect.
+Judge scale against the North Star's intended scale. Code that breaks there is incorrect.
 
 Every finding MUST identify:
 
