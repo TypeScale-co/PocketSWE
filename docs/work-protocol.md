@@ -151,7 +151,8 @@ Each Step Agent:
 6. Implements only its assigned step
 7. Adds appropriate tests
 8. Orchestrates the Step Review (via `reviewing-code` skill)
-9. Resolves all blocking findings, each with a test that fails without the fix
+9. Resolves all blocking findings, each with a test that fails without the fix,
+   and records the resolution against the finding's ID
 10. Fixes or declines every warning, as [code-review.md](code-review.md) requires
 11. Submits completed step, with its declined warnings, to the Epic Orchestrator
 
@@ -188,7 +189,8 @@ After integration, the Epic Orchestrator:
 1. Assigns the work each step reported as undone to a named step, or records it as a
    known limitation
 2. Orchestrates the Integration Review (via `reviewing-code` skill)
-3. Resolves all blocking findings, each with a test that fails without the fix
+3. Resolves all blocking findings, each with a test that fails without the fix,
+   and records the resolution against the finding's ID
 4. Fixes or declines every warning, as [code-review.md](code-review.md) requires
 5. Verifies no conflicts between steps
 6. Verifies no architectural violations introduced by integration
