@@ -10,6 +10,8 @@ Use this skill when implementing or changing a browser-based web client. A web c
 [docs/architecture.md](../../../docs/architecture.md) governs its relationship to the
 backend.
 
+Design the experience first with the [designing-ux](../designing-ux/SKILL.md) skill.
+
 Read [docs/ui-architecture.md](../../../docs/ui-architecture.md) and follow it directly. It
 is the single source of truth for:
 

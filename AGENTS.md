@@ -89,12 +89,14 @@ eliminate necessary complexity. Contain it.
 
 - [planning-work](.agents/skills/planning-work/SKILL.md) — North Star, plan,
   decomposition, and dependency graph; use before starting a feature or epic.
+- [designing-ux](.agents/skills/designing-ux/SKILL.md) — user experience design from
+  persona flows; use when planning or changing any surface a person uses.
 - [building-features](.agents/skills/building-features/SKILL.md) — inside-out feature
   construction, required plan, and completion audit; use when implementing.
 - [building-ui](.agents/skills/building-ui/SKILL.md) — the constrained web client stack,
   data access, accessibility, and UI verification; use when building a browser client.
 - [reviewing-code](.agents/skills/reviewing-code/SKILL.md) — coordinates independent
-  code investigations across correctness, architecture, testing, and security.
+  code investigations across correctness, architecture, testing, security, and user experience.
 - [verifying-features](.agents/skills/verifying-features/SKILL.md) — end-to-end North
   Star verification with an executable driver; use when a feature is code-complete.
 
@@ -102,6 +104,8 @@ eliminate necessary complexity. Contain it.
 
 - [docs/architecture.md](docs/architecture.md) — complete layer rules for Domain,
   Services, Ports, Repositories, Adapters, Controller, and Utilities.
+- [docs/user-experience.md](docs/user-experience.md) — the user experience contract for
+  every surface a person uses.
 - [docs/ui-architecture.md](docs/ui-architecture.md) — the full contract for browser
   clients under `Clients`.
 - [docs/work-protocol.md](docs/work-protocol.md) — the full Discover→Close protocol.
